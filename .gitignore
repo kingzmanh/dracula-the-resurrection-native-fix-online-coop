@@ -1,0 +1,14 @@
+# the game and anything made from it never goes in the repo
+Dracula - The Resurrection (clean)/
+re/
+*.exe
+*.dll
+*.res
+*.log
+*.bmp
+ddraw/test/run/
+release/installer/Output/
+release/installer/test_game/
+__pycache__/
+graphify-out/
+release/installer/Dracula.ico
