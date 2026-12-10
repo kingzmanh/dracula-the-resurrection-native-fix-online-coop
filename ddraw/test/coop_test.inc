@@ -55,8 +55,8 @@ static void t_goto(int step) { t_step = step; t_since = GetTickCount(); }
 
 /* [test] shots=1 (test/shots.sh): the host saves a few pictures of what it shows,
  * shot_<name>.bmp in the game folder, once each */
-enum { SH_TITLE, SH_PANORAMA, SH_PAUSE, SH_COOP };
-static const char *const t_shot_names[] = { "title", "panorama", "pause", "coop" };
+enum { SH_TITLE, SH_PANORAMA, SH_PAUSE, SH_COOP, SH_MOVIE };
+static const char *const t_shot_names[] = { "title", "panorama", "pause", "coop", "movie" };
 static int t_shot_id = -1, t_shot_wait, t_shots_taken;
 
 static void t_want_shot(int id) {
@@ -112,11 +112,20 @@ static void t_init(void) {
     }
 }
 
-/* in movies (from the game's message loop): skip */
+/* in movies (from the game's message loop): skip; with shots=1 the host first
+ * lets the opening movies play until one has run shot_movie ms, and saves that frame */
 static void t_movie(void) {
+    static DWORD movie_t0, movie_last;
     DWORD now = GetTickCount();
     t_init();
-    if (t_role < 0 || !ddraw_in_movie() || now - t_last_space < 1000) return;
+    if (t_role < 0 || !ddraw_in_movie()) return;
+    if (t_role == 1 && !(t_shots_taken & (1 << SH_MOVIE)) && GetPrivateProfileIntA("test", "shots", 0, ini_path)) {
+        if (now - movie_last > 1500) movie_t0 = now;   /* a new movie */
+        movie_last = now;
+        if (now - movie_t0 > (DWORD)GetPrivateProfileIntA("test", "shot_movie", 12000, ini_path)) t_want_shot(SH_MOVIE);
+        return;
+    }
+    if (now - t_last_space < 1000) return;
     t_last_space = now;
     t_key(WM_KEYDOWN, VK_SPACE, 0x00390001);
     t_key(WM_KEYUP, VK_SPACE, 0xC0390001);
@@ -152,6 +161,11 @@ static void t_frame(void) {
             if (in > 3000 && t_shot_id < 0) { t_click_zone(1); t_goto(TS_TO_GAME); }   /* New Game */
         } else if (!(linked && is_menu_screen() && here)) t_since = now;
         if (linked && t_role == 2 && t_step == TS_LINK) { TLOG("joiner linked\n"); t_goto(TS_DONE); }
+        else if (t_role == 2 && role == R_NONE && in > 3000) {   /* the host was not up yet (still in a movie): again */
+            start_join();
+            page = PG_CLOSED;
+            t_since = now;
+        }
         break;
     case TS_TO_GAME:
         if (is_vote_screen() && is_panorama() && here) {

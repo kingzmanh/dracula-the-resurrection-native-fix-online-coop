@@ -1,6 +1,6 @@
 #!/bin/sh
 # The pictures of the GitHub page (docs/*.png): the co-op test on the hidden
-# desktop with [test] shots=1 - the host saves the title menu, the first
+# desktop with [test] shots=1 - the host saves a frame of the opening movie, the first
 # panorama (widescreen), the pause menu and the co-op page. The co-op page shows
 # this PC's real address, so it is blurred in the picture.
 # Run it through the short junction (C:\Users\Msi\Tools\dracula\ddraw\test\shots.sh):
@@ -8,9 +8,9 @@
 cd "$(dirname "$0")"
 SHOTS=1 ./run_test.sh 0 2
 mkdir -p ../../docs
-python -I - <<'PY'
+python -I - <<'PY' || { echo 'pictures missing: run/ kept, see run/host/ddraw.log'; exit 1; }
 from PIL import Image, ImageFilter
-for n in ('title', 'panorama', 'pause', 'coop'):
+for n in ('pause', 'panorama', 'movie', 'coop'):
     im = Image.open('run/host/shot_%s.bmp' % n).convert('RGB')
     if n == 'coop':
         box = (305, 151, 548, 174)   # the "Your address" field

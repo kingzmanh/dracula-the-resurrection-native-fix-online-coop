@@ -6,8 +6,8 @@ No game data is included: you install it into your own copy of the game.
 
 | | |
 |---|---|
-| ![The title menu, player 2 joined](docs/title.png) | ![The Golden Krone, widescreen](docs/panorama.png) |
-| ![The pause menu](docs/pause.png) | ![The co-op page](docs/coop.png) |
+| ![The menu](docs/pause.png) | ![The Golden Krone, widescreen](docs/panorama.png) |
+| ![The game's box](docs/cover.png) | ![The co-op page](docs/coop.png) |
 
 Features: no wrapper needed; window or borderless full screen, Alt+Enter, Alt+Tab and closing the window work; widescreen panoramas that show more to the sides (not stretched); online co-op for two players with a cursor each, where every choice is a vote; updates from a friend's PC with one click; a build without co-op that never uses the network.
 
