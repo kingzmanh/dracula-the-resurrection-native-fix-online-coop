@@ -112,17 +112,18 @@ static void t_init(void) {
     }
 }
 
-/* in movies (from the game's message loop): skip; with shots=1 the host first
- * lets the opening movies play until one has run shot_movie ms, and saves that frame */
+/* in movies (from the game's message loop): skip; with shot_movie=N (ms) the host
+ * first lets the opening movies play until one has run that long and saves that
+ * frame (then player 2 may give up joining: it tries again) */
 static void t_movie(void) {
     static DWORD movie_t0, movie_last;
     DWORD now = GetTickCount();
     t_init();
     if (t_role < 0 || !ddraw_in_movie()) return;
-    if (t_role == 1 && !(t_shots_taken & (1 << SH_MOVIE)) && GetPrivateProfileIntA("test", "shots", 0, ini_path)) {
+    if (t_role == 1 && !(t_shots_taken & (1 << SH_MOVIE)) && GetPrivateProfileIntA("test", "shot_movie", 0, ini_path) > 0) {
         if (now - movie_last > 1500) movie_t0 = now;   /* a new movie */
         movie_last = now;
-        if (now - movie_t0 > (DWORD)GetPrivateProfileIntA("test", "shot_movie", 12000, ini_path)) t_want_shot(SH_MOVIE);
+        if (now - movie_t0 > (DWORD)GetPrivateProfileIntA("test", "shot_movie", 0, ini_path)) t_want_shot(SH_MOVIE);
         return;
     }
     if (now - t_last_space < 1000) return;
