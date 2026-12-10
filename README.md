@@ -46,6 +46,8 @@ Start `Dracula.exe` as usual (or **Dracula** in the Start menu).
 
 ## Online co-op
 
+> **Note:** the online co-op was an experiment, made for fun. Once it was done I left it as it is.
+
 Two players on two PCs, each with the game and the fix (the co-op build). Player 1 plays as usual; player 2 has a cursor of their own (with a blue dot) on player 1's game.
 
 1. Player 1 opens the pause menu, picks **Co-op**, then **Host a game** and **Start hosting**. The page shows this PC's address (the Radmin VPN or ZeroTier one first) with **Copy address**; **Another address** switches between the internet, VPN and home network addresses. Windows may ask to allow `Dracula.exe` through the firewall: allow it.
